@@ -155,9 +155,15 @@
     "No third-party dataset recordings, generators or downloaders are bundled; users need compatible controlled audio and full original manifest fields for training/evaluation.",
     "The synthetic example and formal smoke fixture carry no forensic accuracy claim.",
     "Original source has module-level factor state; differing concurrent factor registries require separate processes.",
-    "Author selection of source and checkpoint licenses remains pending; NOTICE grants no new license."
+    "At the recorded verification date, license selection was pending; superseded on 2026-12-06 by the authors' MIT choice (LICENSE)."
   ],
   "original_project_modified": false,
   "remote_servers_modified": false,
-  "uploaded": false
+  "uploaded": false,
+  "license_update": {
+    "date": "2026-12-06",
+    "license": "MIT",
+    "applies_to": "repository code and bundled original FAR checkpoints",
+    "validation_record_unchanged": true
+  }
 }

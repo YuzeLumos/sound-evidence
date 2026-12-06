@@ -1,14 +1,24 @@
 Sound Evidence: A Unified Evidence Framework for Audio Forensics
-Authors listed on the submission: Ze Yu, Haiwei Wu, Gao Chang, Yuanman Li,
-Jiantao Zhou. Research source and supplied checkpoints belong to their
-respective rights holders. This candidate does not choose or grant an open
-source license. The authors must select the source-code and checkpoint
-licenses before public release. No third-party dataset recordings are bundled.
+AAAI 2027
+Authors: Ze Yu, Gao Chang, Haiwei Wu, Yuanman Li, Jiantao Zhou.
+Corresponding author: Haiwei Wu.
+
+The repository's code and the three original far_full checkpoints are
+released under the MIT License in LICENSE, selected by the authors on
+2026-12-06. This does not relicense third-party datasets, pretrained
+backbones, or the manuscript PDF. No third-party audio or backbone weights
+are bundled.
 
 The registered CPSFactorial-v2 implementation is preserved byte-for-byte in
-src/sound_evidence/_core.py. New runtime/CLI wrappers provide packaging,
+src/sound_evidence/_core.py. Runtime/CLI wrappers provide packaging,
 checkpoint-schema loading and portable paths; they do not change that file.
 SOURCE_BINDINGS.json records source-relative identifiers and content hashes.
 The three bundled far_full checkpoints are from the original formal core
 matrix, not later same-semantics or rebuttal reruns. Generated demo audio is
 mathematical test material with no claimed forensic ground truth.
+
+Additional experiment scripts retain their source bytes. Their scope and
+external input requirements are described in experiments/wavlm/README.md
+and docs/EXPERIMENTS.md. VERIFY.json remains the dated validation record for
+the original core; it is not a claim that all paper experiments were rerun
+for this update.

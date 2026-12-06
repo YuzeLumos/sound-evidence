@@ -2,7 +2,7 @@
   "schema": "paper-candidate-release-manifest-v1",
   "candidate": "sound-evidence",
   "date": "2026-10-27",
-  "scope": "Git-tracked distribution files; generated demo-output directories are produced by the CLI and not shipped.",
+  "scope": "Git-tracked distribution files; model size/hash entries describe the Git LFS payloads. Generated outputs are not shipped.",
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -20,19 +20,24 @@
       "sha256": "2b84321877f6702e5de3ee9c567b732e60d2d1bc21300bea3086302d95d86e05"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1079,
+      "sha256": "d1666709087dc19dc0f68d6ace6ec1367f3e4596810832a308379d7448f8bc56"
+    },
+    {
       "path": "NOTICE",
-      "bytes": 955,
-      "sha256": "1caa93d635e7a20a793149a155d667016f81a767a9aa738224692bc1ceebfc3c"
+      "bytes": 1301,
+      "sha256": "2679c79a755e11c5cdd27d51adfbc1a5b9fc5295b2ffaddfbc57bb51f2ee1bae"
     },
     {
       "path": "PUBLICATION.json",
-      "bytes": 439,
-      "sha256": "6801f67f2f0534c53b6d6653212a77f1f63222ad85dd2c70879bdc61bdb0c977"
+      "bytes": 924,
+      "sha256": "a4300155a331027ad5e3f6741b5f03ade3834527c377387082527f39d29a35e9"
     },
     {
       "path": "README.md",
-      "bytes": 6340,
-      "sha256": "ba885f3d1e19fbae39f7c5de3281e7b0cb23870af9b276d6e7ae2253286e1942"
+      "bytes": 6881,
+      "sha256": "06919b5f55cdf397b3f955c99948e2b4da303ef5895af7052976642a45355213"
     },
     {
       "path": "SOURCE_BINDINGS.json",
@@ -41,8 +46,58 @@
     },
     {
       "path": "VERIFY.json",
-      "bytes": 6357,
-      "sha256": "389fdbdddc2ab46f03440a8e554a4abf999efa00dc039f7c24185768f49520aa"
+      "bytes": 6583,
+      "sha256": "077d4d747081c89f58ddb065e1d92b80faccbc3b2abb59a8b4313930cfb5b999"
+    },
+    {
+      "path": "docs/EXPERIMENTS.md",
+      "bytes": 2912,
+      "sha256": "29d538d7ef00e6e355dd07ae19eff6951c16af10ef13349c64c4b5b7b50882bc"
+    },
+    {
+      "path": "docs/supplementary_material.pdf",
+      "bytes": 477281,
+      "sha256": "fda6c506f4881f445dc72183c2c56559299b4ad6cde0c8d4bea63fc3a0f0db43"
+    },
+    {
+      "path": "experiments/wavlm/PACKAGE_RECORD.json",
+      "bytes": 4679,
+      "sha256": "4f43d079d508dbf60d06491aeb122527010892148b4412836fac66186e407be5"
+    },
+    {
+      "path": "experiments/wavlm/README.md",
+      "bytes": 4261,
+      "sha256": "9caa084f26991d11aedab2ebbfccbdb5b63608fe04eba74d7b493c335c9d62d5"
+    },
+    {
+      "path": "experiments/wavlm/load_gradient_smoke.py",
+      "bytes": 2611,
+      "sha256": "15fcbc9a36eb34f45a09ab393d59eabe805fd1ddc22eec18615cdfff6539f75e"
+    },
+    {
+      "path": "experiments/wavlm/run_cps_factorial_same_semantics_ce.py",
+      "bytes": 125453,
+      "sha256": "82a76e22ad930fde08fc82a7a04268a89d35aad51f5e0fa3437d0a445d5bdced"
+    },
+    {
+      "path": "experiments/wavlm/test_epoch_resume.py",
+      "bytes": 5310,
+      "sha256": "43c586aab72ae2170d34bc2953b5c36aadce3baccc308679071d841efabcc189"
+    },
+    {
+      "path": "experiments/wavlm/test_wavlm_factorial.py",
+      "bytes": 6014,
+      "sha256": "cfa13768cd943cb8f4a9145db8781adf790cda9a6020f5af06f2cd8042a7e33e"
+    },
+    {
+      "path": "experiments/wavlm/train_wavlm_paired.py",
+      "bytes": 21346,
+      "sha256": "b61d045509b04beae89ef4bc3b682fdf1ca37f7d15796c7e71afbb47162745be"
+    },
+    {
+      "path": "experiments/wavlm/wavlm_factorial.py",
+      "bytes": 10207,
+      "sha256": "0d1e2b254002d4c88d6bb202219a356e944acef566bc70206c66484e5ec50c99"
     },
     {
       "path": "models/far_full_seed20260713.json",
@@ -76,8 +131,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 650,
-      "sha256": "9481d318ca591089ef93888a3d18a37baafed70fef847a7f7f339f06c4593f16"
+      "bytes": 679,
+      "sha256": "122709433fc30348a0886f73c9535c73b4b22ec1d9b845b305720d0ce7a0e1dd"
     },
     {
       "path": "requirements-tested.txt",
@@ -124,5 +179,7 @@
       "bytes": 7067,
       "sha256": "8c767744fad4790bfe73a8b8c2285c96147d6b6f732814f5183a0339fb45fc83"
     }
-  ]
+  ],
+  "updated_on": "2026-12-06",
+  "license": "MIT"
 }

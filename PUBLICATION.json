@@ -7,6 +7,20 @@
   "repository_url": "https://github.com/YuzeLumos/sound-evidence",
   "visibility": "public",
   "scope_and_validation": "VERIFY.json",
-  "license_status": "NOTICE",
-  "release_note": "Distribution manifest corrected; numerical code and models unchanged."
+  "license_status": "LICENSE",
+  "release_note": "Accepted-paper metadata, MIT license for code and bundled FAR checkpoints, supplementary material, and original paired WavLM training scripts. Original core code and three checkpoints unchanged.",
+  "updated_on": "2026-12-06",
+  "paper_status": "accepted",
+  "venue": "AAAI 2027",
+  "authors": [
+    "Ze Yu",
+    "Gao Chang",
+    "Haiwei Wu",
+    "Yuanman Li",
+    "Jiantao Zhou"
+  ],
+  "corresponding_author": "Haiwei Wu",
+  "license": "MIT",
+  "supplementary_material": "docs/supplementary_material.pdf",
+  "experiment_resources": "docs/EXPERIMENTS.md"
 }

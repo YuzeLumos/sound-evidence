@@ -7,6 +7,7 @@ name = "sound-evidence-core"
 version = "0.1.0"
 description = "Sound Evidence: the registered CPSFactorial-v2 FactorialAudioCnn/FAR core"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "torch==2.9.1", "torchaudio==2.9.1", "numpy==2.1.3",

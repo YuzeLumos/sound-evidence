@@ -1,24 +1,40 @@
-# Sound Evidence — FAR factorial core candidate
+# Sound Evidence: A Unified Evidence Framework for Audio Forensics
 
-## Public release candidate
+**Accepted at AAAI 2027.**
 
-`v0.1.0-rc2` publishes the tested core code and companion model/state assets.
-The locally executed checks and coverage limits are recorded in `VERIFY.json`
-and below; complete raw-data-to-paper-table reproduction is not claimed.
-License status is recorded in `NOTICE`.
+Ze Yu, Gao Chang, Haiwei Wu, Yuanman Li, Jiantao Zhou
 
+Corresponding author: Haiwei Wu (haiweiwu@uestc.edu.cn)
 
-This repository packages the **FactorialAudioCnn / FAR core** of *Sound Evidence:
-A Unified Evidence Framework for Audio Forensics* (AAAI 2027 submission 11704).
-It includes the actual registered network, FAR losses, source-group cropping,
-training loop, fixed M/C/R linear-probe evaluation, and the three original
-`far_full` checkpoints (seeds 20260713–20260715).
+Core implementation and pretrained checkpoints for **Formation-Aligned
+Representation (FAR)**. This repository includes the FactorialAudioCnn network,
+FAR losses, source-group cropping, training and inference code, fixed M/C/R
+linear probes, and three original `far_full` checkpoints
+(seeds 20260713–20260715).
 
-This is a working release candidate. The authors still need to select a code
-and checkpoint license; see `NOTICE`. `VERIFY.json` records what was actually
-run. This core package does not include the separately trained public-endpoint
-models, the later matched-semantic/rereview experiments, or the separate
-Path-Chg/Chain-Ver endpoint registrations.
+- [Supplementary material](docs/supplementary_material.pdf): current audits
+  and the historical protocols, with PDF bookmarks.
+- [Experiments and released resources](docs/EXPERIMENTS.md): correspondence
+  between the paper's experiments and available code, models, and protocols.
+- [WavLM training scripts](experiments/wavlm/): the paired 256-d backbone
+  experiment; supply the official backbone weights and controlled audio.
+- [MIT license](LICENSE): covers the repository's code and bundled FAR
+  checkpoints. Third-party data and backbone weights retain their own terms.
+
+The packaged core remains `v0.1.0-rc2`. Its original validation record is
+[VERIFY.json](VERIFY.json); the current documentation and script additions do
+not imply a new full-data reproduction. The original checkpoints are distinct
+from the later same-semantics, public-query reuse, and cross-mechanism models.
+See the resource table for what each released component supports.
+
+## Retrieve the pretrained checkpoints
+
+The three `.pt` files use Git LFS. After cloning, run:
+
+```sh
+git lfs install
+git lfs pull
+```
 
 ## Install and run a real checkpoint
 
