@@ -27,17 +27,17 @@
     {
       "path": "NOTICE",
       "bytes": 1301,
-      "sha256": "2679c79a755e11c5cdd27d51adfbc1a5b9fc5295b2ffaddfbc57bb51f2ee1bae"
+      "sha256": "0bd3700ce658686a4b2b866fc57f49557b13e825712026274714df1463c565b9"
     },
     {
       "path": "PUBLICATION.json",
       "bytes": 924,
-      "sha256": "a4300155a331027ad5e3f6741b5f03ade3834527c377387082527f39d29a35e9"
+      "sha256": "fc7cd63985be41566ceadb04ae9a8f3b343f8cecf4becea817838a7c8247842b"
     },
     {
       "path": "README.md",
       "bytes": 6881,
-      "sha256": "06919b5f55cdf397b3f955c99948e2b4da303ef5895af7052976642a45355213"
+      "sha256": "c96069ee11f7e854d81bc68d27bfe5c6e84226773128b9e4a799c4ec6fe82a6e"
     },
     {
       "path": "SOURCE_BINDINGS.json",
@@ -56,8 +56,8 @@
     },
     {
       "path": "docs/supplementary_material.pdf",
-      "bytes": 477281,
-      "sha256": "fda6c506f4881f445dc72183c2c56559299b4ad6cde0c8d4bea63fc3a0f0db43"
+      "bytes": 477282,
+      "sha256": "ba13e8980f6e74271ac4c7f6d9d84734ecc75f4bff2d626b993f4562094727a6"
     },
     {
       "path": "experiments/wavlm/PACKAGE_RECORD.json",
@@ -180,6 +180,6 @@
       "sha256": "8c767744fad4790bfe73a8b8c2285c96147d6b6f732814f5183a0339fb45fc83"
     }
   ],
-  "updated_on": "2026-12-06",
+  "updated_on": "2026-12-13",
   "license": "MIT"
 }

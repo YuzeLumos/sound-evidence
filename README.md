@@ -2,7 +2,7 @@
 
 **Accepted at AAAI 2027.**
 
-Ze Yu, Gao Chang, Haiwei Wu, Yuanman Li, Jiantao Zhou
+Ze Yu, Haiwei Wu, Gao Chang, Yuanman Li, Jiantao Zhou
 
 Corresponding author: Haiwei Wu (haiweiwu@uestc.edu.cn)
 
