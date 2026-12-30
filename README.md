@@ -6,26 +6,51 @@ Ze Yu, Haiwei Wu, Gao Chang, Yuanman Li, Jiantao Zhou
 
 Corresponding author: Haiwei Wu (haiweiwu@uestc.edu.cn)
 
-Core implementation and pretrained checkpoints for **Formation-Aligned
-Representation (FAR)**. This repository includes the FactorialAudioCnn network,
-FAR losses, source-group cropping, training and inference code, fixed M/C/R
-linear probes, and three original `far_full` checkpoints
-(seeds 20260713–20260715).
+A detector can recognize one manipulation and still discard the evidence needed
+to answer a second question about the same recording. We study which cues
+survive encoding and how to combine them without fitting a new query head.
 
-- [Supplementary material](docs/supplementary_material.pdf): current audits
-  and the historical protocols, with PDF bookmarks.
-- [Experiments and released resources](docs/EXPERIMENTS.md): correspondence
-  between the paper's experiments and available code, models, and protocols.
-- [WavLM training scripts](experiments/wavlm/): the paired 256-d backbone
-  experiment; supply the official backbone weights and controlled audio.
-- [MIT license](LICENSE): covers the repository's code and bundled FAR
-  checkpoints. Third-party data and backbone weights retain their own terms.
+![Source-matched variants and the FAR training objectives](figures/rendered/Figure_3.png)
 
-The packaged core remains `v0.1.0-rc2`. Its original validation record is
-[VERIFY.json](VERIFY.json); the current documentation and script additions do
-not imply a new full-data reproduction. The original checkpoints are distinct
-from the later same-semantics, public-query reuse, and cross-mechanism models.
-See the resource table for what each released component supports.
+## Check the paper results
+
+These two commands use only Python's standard library. Run them from the
+repository root to recompute point estimates from archived measurements.
+
+```sh
+python experiments/audit300/check.py
+python results/check.py
+```
+
+| Matched comparison | FAR | Same-semantics CE |
+| --- | ---: | ---: |
+| 300 held-out speakers · operational CPS | 0.672 | 0.316 |
+| 300 held-out speakers · path-change Macro-F1 | 0.821 | 0.747 |
+| 75 new speakers · DAC/HiFi/MP3 CPS | 0.419 | 0.298 |
+| 75 new speakers · DAC/HiFi/MP3 path-change Macro-F1 | 0.825 | 0.793 |
+
+The 300-speaker comparison uses three paired training seeds. The independent
+registry uses ten pairs. See [results](results/) for per-seed measurements,
+the five public queries, composition experiments and backbone controls.
+[Supplementary material](docs/supplementary_material.pdf) describes the
+protocols and uncertainty estimates.
+
+## Reproduce a component
+
+| Resource | What you can do |
+| --- | --- |
+| [FAR core](src/sound_evidence/) and [three original checkpoints](models/) | Run the CPU demo, export embeddings or train on a registered manifest. |
+| [CPSFactorial-v2](experiments/factorial/) | Prepare controlled variants from your own audio and check pair construction offline. |
+| [Frozen composition](experiments/composition/) | Score retrieval and one-to-one assignment from primitive probabilities. |
+| [WavLM training](experiments/wavlm/) and [feature controls](experiments/wavlm_features/) | Inspect the paired training setup and compare 256-d and 320-d representations. |
+| [Seven figures](figures/) | Edit the diagrams, inspect the data or redraw the five statistical plots. |
+
+The [experiment guide](docs/EXPERIMENTS.md) maps each release to the
+evaluations it supports. The three original checkpoints come from the core
+experiment. The matched results above use later model cohorts. The
+[original validation record](VERIFY.json) describes the core at
+`v0.1.0-rc2`. Raw audio and third-party backbone weights must be obtained
+from their providers.
 
 ## Retrieve the pretrained checkpoints
 
@@ -95,7 +120,8 @@ Predictions outside the registered formation conditions are unvalidated.
 Its factor, loss, early-selection and readout behavior is preserved. The
 wrapper accepts portable copies of the original sample/pair manifest schemas.
 You must obtain or regenerate the controlled audio yourself; this package does
-not bundle LibriTTS or codec datasets, their generators or downloaders. The
+not bundle LibriTTS or codec datasets. The [audio preparation scripts](experiments/factorial/)
+require your own authorized inputs and locally available weights. The
 sample manifest needs `sample_id`, `path`, `split`, `source_key`, `labels`, and
 the original `cps_factorial` factor contract. Pair rows need the original
 source/sample identifiers, factor metadata, split, partition and relation label.
@@ -129,3 +155,12 @@ processes for concurrent datasets with different factor registries. Tests cover
 the legacy scientific invariants, actual checkpoint compatibility, relocation
 of relative audio paths, hash rejection, and wrapper/legacy output agreement.
 No original project file or server is required at runtime.
+
+## Citation
+
+Ze Yu, Haiwei Wu, Gao Chang, Yuanman Li, and Jiantao Zhou.
+**Sound Evidence: A Unified Evidence Framework for Audio Forensics.**
+Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27).
+
+The [MIT license](LICENSE) covers the released code and the three bundled FAR
+checkpoints. See [NOTICE](NOTICE) for the scope of the release.

@@ -1,38 +1,42 @@
 # Experiments and released resources
 
-This guide distinguishes executable code, pretrained models, and written
-protocols. The [supplementary material](supplementary_material.pdf) is the
-current paper supplement, dated 6 December 2026. Its S1–S6 audits extend the
-historical analyses in Appendices A–I.
+Use this guide to choose a starting point. The [supplement](supplementary_material.pdf)
+documents the protocols in audits S1–S6 and the historical analyses in
+Appendices A–I. See [all seven figures](../figures/) for the paper artwork,
+the numeric inputs to the plots and the offline drawing script.
 
-| Experiment | Available here | Scope |
+## What can I run?
+
+| Question | Start here | Inputs and scope |
 | --- | --- | --- |
-| Original CPSFactorial-v2 FAR core | Installed `sound-evidence` CLI, `src/sound_evidence/_core.py`, three `models/far_full_seed*.pt` files and paired configs | Training, embedding export, native M/C heads, and fixed M/C/R probes. These are the original 256-d models. |
-| Paired WavLM backbone training | [Original scripts and usage](../experiments/wavlm/) | The 256-d paired FAR/CE stage. Supply the official WavLM checkpoint and registered manifests/audio. The later 64-d feature branch and its checkpoints are not included. |
-| Expanded 300-speaker audit | Supplement S2 | Test construction, readouts, and uncertainty protocol. The later matched FAR/CE checkpoint cohort and complete evaluation inputs are not bundled. |
-| Independent DAC/HiFi/MP3 audit | Supplement S1 | Ten paired models, fixed readouts/calibration, and 75-speaker confirmation. The target audio, 512-d evaluation pipeline, and matched checkpoints are not bundled. |
-| Public task-wise comparison and single-encoder query reuse | Historical Appendix C and the main paper | Endpoint-specific task-wise checkpoints and single-encoder public-query reuse are distinct experiments. The current core checkpoints are not substitutes for those models. |
-| Sensitivity, incomplete registries, appended processing, and matching | Supplements S3–S6 | Protocols, results, and limitations; these additional pipelines are not exposed through the packaged core CLI. |
+| Can I extract embedding vectors? | [Demo and prediction commands](../README.md#install-and-run-a-real-checkpoint) | Three original 256-d FAR checkpoints with their native M/C heads and paired configs. |
+| How are the variants and pairs made? | [Factorial audio preparation](../experiments/factorial/) | Supply licensed source audio, compatible metadata, codec models and tools. |
+| How do I train and evaluate the core? | [Registered CLI](../README.md#registered-training-and-mcr-evaluation) | Full-grid sample and relation manifests and the corresponding controlled audio. |
+| Can I check the 300-speaker comparison? | [Tables 1 and 2](../experiments/audit300/) | The script recomputes the within-run minimum and cohort means from the released measurements. |
+| Is the improvement present with a different mechanism? | [Table 2 on DAC/HiFi](../results/table2_dac75.csv) | Ten paired runs on 75 new speakers. See S1 for calibration and transfer conditions. |
+| What happens when one encoder is reused? | [Table 3](../results/table3_reuse.csv) | Five public AUROC columns plus retrieval and assignment. The [composition evaluator](../experiments/composition/) accepts frozen predictions. |
+| What happens when the relation is omitted? | [Cue combinations](../results/composition.csv) | Two panels with four or eight candidates and five subsets of M, C and R. |
+| What does the WavLM feature control show? | [Table 4](../results/table4_backbone.csv) | Five paired runs per configuration. See [256-d training](../experiments/wavlm/) and [feature controls](../experiments/wavlm_features/) for implementation details. |
+| How do the probes, capacity and recording conditions affect the results? | [Figures 5–7](../figures/) | Rebuild the plots from the released summary measurements. |
 
-## Running the released core
+Run the [two standard-library checks](../results/) to calculate the numbers
+without model downloads. The [composition tests](../experiments/composition/)
+use synthetic probabilities to check how scores and ties are handled.
 
-Start with the [README](../README.md). Checkpoint loading verifies SHA256
-against the paired model JSON. Download the Git LFS files before inference.
+## Scope
 
-Training and formal evaluation require compatible sample and relation
-manifests and controlled audio; the synthetic demo only checks execution.
-The original core verification is recorded in [VERIFY.json](../VERIFY.json).
-The supplementary PDF reports paper results and does not imply that every
-reported model or dataset is included in this repository.
+The bundled model weights come from the original controlled training run.
+The later matched FAR/CE, independent-registry, public-query and WavLM
+experiments include additional model cohorts. The model-level CSV files
+support recalculation of reported point estimates. Training all models or
+repeating the joint source/seed uncertainty analysis requires additional
+inputs. The supplementary sensitivity, sparse registry, appended processing
+and matching protocols are described in S3–S6.
 
-## Licenses and provenance
+## Provenance
 
-The repository's code and bundled original FAR checkpoints use the
-[MIT License](../LICENSE). Obtain third-party datasets and pretrained
-backbones from their original providers under their own terms. The manuscript
-PDF is a separate scholarly document.
-
-[SOURCE_BINDINGS.json](../SOURCE_BINDINGS.json) records the original core
-and checkpoint provenance. [RELEASE_MANIFEST.json](../RELEASE_MANIFEST.json)
-lists distribution files and their SHA256 checksums; checkpoint sizes and
-hashes describe the LFS payloads, rather than the small Git pointer files.
+[SOURCE_BINDINGS.json](../SOURCE_BINDINGS.json) identifies the original core
+and its model sources. [VERIFY.json](../VERIFY.json) records validation of
+that original release. [RELEASE_MANIFEST.json](../RELEASE_MANIFEST.json)
+lists distribution files and SHA-256 checksums, with payload hashes for
+Git LFS files. See [NOTICE](../NOTICE) for the scope of the license.

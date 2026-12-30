@@ -8,3 +8,10 @@ dist/
 demo-output/
 evaluation-output/
 training-output/
+/figures/generated/
+/experiments/factorial/inputs/
+/experiments/factorial/run/
+/experiments/factorial/stage1.jsonl
+/experiments/factorial/registry.jsonl
+/experiments/composition/toy.jsonl
+/experiments/composition/predictions.jsonl

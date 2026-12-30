@@ -11,14 +11,17 @@ are bundled.
 
 The registered CPSFactorial-v2 implementation is preserved byte-for-byte in
 src/sound_evidence/_core.py. Runtime/CLI wrappers provide packaging,
-checkpoint-schema loading and portable paths; they do not change that file.
+checkpoint-schema loading and portable paths. They leave that file unchanged.
 SOURCE_BINDINGS.json records source-relative identifiers and content hashes.
 The three bundled far_full checkpoints are from the original formal core
-matrix, not later same-semantics or rebuttal reruns. Generated demo audio is
+matrix. The later same-semantics models are separate. Generated demo audio is
 mathematical test material with no claimed forensic ground truth.
 
-Additional experiment scripts retain their source bytes. Their scope and
-external input requirements are described in experiments/wavlm/README.md
-and docs/EXPERIMENTS.md. VERIFY.json remains the dated validation record for
-the original core; it is not a claim that all paper experiments were rerun
-for this update.
+The original WavLM training scripts retain their source bytes. Additional
+modules adapt the authors' experimental code for local data and standalone
+checks. VERIFY.json describes the original core validation. See
+docs/EXPERIMENTS.md for the inputs needed by the other experiments.
+
+The code license does not extend to the paper, its supplementary document,
+the figures, third-party fonts or datasets. Please cite the paper when
+using the accompanying results and respect applicable third-party terms.
